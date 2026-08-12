@@ -4,7 +4,7 @@ import re
 import time
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 
-PORT = 3000
+PORT = int(os.environ.get('PORT', 3000))
 
 def clean_unused_uploads():
     config_path = os.path.join(os.getcwd(), 'profile_config.json')
