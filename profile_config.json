@@ -1,0 +1,89 @@
+{
+  "title": "Xuân Phương - Home",
+  "meta_title": "Xuân Phương | Profile Home",
+  "meta_description": "Hi my name is phuong / A freelance / web developer / vexer",
+  "author_name": "Xuân Phương",
+  "avatar_url": "https://avatars.githubusercontent.com/u/145053650?s=400&u=fc7c86ebcf5667be609a2ad06ff80c4d8941d580&v=4",
+  "slogan": "Lời nói gió bay, hứa càng hay chia tay <span class=\"bg-primary-foreground rounded text-transparent hover:text-inherit transition-colors cursor-pointer\">càng thấm 😞.</span>",
+  "location": "Vietnam / Ha Noi City",
+  "github_url": "https://github.com/phuongcx123",
+  "bio_subtitle": "Developer / Designer / <del>Vexer </del>",
+  "bio_paragraphs": [
+    "Hello, my name is phuong.",
+    "My main interest lies in back-end.",
+    "I enjoy overthinking."
+  ],
+  "payments": [
+    {
+      "bank_name": "Techcombank",
+      "bank_icon": "./assets/uploads/pay_icon_0_1786489143616_techcombank-logo-png_seeklogo-291978.png",
+      "owner_name": "CAO XUÂN PHƯƠNG",
+      "account_number": "5617082004"
+    },
+    {
+      "bank_name": "Vietinbank",
+      "bank_icon": "./assets/img/icon/vietinbank.png",
+      "owner_name": "CAO XUÂN PHƯƠNG",
+      "account_number": "0985679042"
+    }
+  ],
+  "pictures": [
+    "./assets/uploads/image/gallery_1786493393637_0_1786493396817_Screenshot2026-05-06215816.png",
+    "https://i.ibb.co/b5cYhf5m/image.png"
+  ],
+  "pc_video": "./assets/uploads/pc_video_1786488829374_pc.mp4",
+  "mobile_video": "./assets/uploads/video/file_modal_1786496560894_mb.mp4",
+  "lockscreen_title": "Xuân Phương",
+  "lockscreen_logo": "https://avatars.githubusercontent.com/u/145053650?s=400&u=fc7c86ebcf5667be609a2ad06ff80c4d8941d580&v=4",
+  "pickup_lines": [
+    "Gọi em là công chúa vì hoàng tử đang đứng chờ em nè!",
+    "Chưa được sự cho phép mà đã tự ý thích em, anh xin lỗi nhé công chúa!",
+    "Em nhìn rất giống người họ hàng của anh, đó chính là con dâu của mẹ anh!",
+    "Trái Đất quay quanh Mặt Trời, còn em thì quay mãi trong tâm trí anh!",
+    "Vector chỉ có một chiều, anh dân chuyên toán chỉ yêu một người.",
+    "Anh béo thế này là bởi vì trong lòng anh có em nữa.",
+    "Nghe đây! Em đã bị bắt vì tội quá xinh đẹp.",
+    "Anh chỉ muốn bên cạnh em hai lần đó là bây giờ và mãi mãi.",
+    "Bao nhiêu thính cho vừa, bao nhiêu bả mới lừa được em?",
+    "Vũ trụ của người ta là màu đen huyền bí, còn vũ trụ của anh bé tí, thu nhỏ lại là em.",
+    "Anh rất yêu thành phố này, không phải vì nó có gì, mà vì nó có em.",
+    "Anh bận với tất cả mọi điều, nhưng vẫn luôn rảnh để nhớ đến em.",
+    "Cành cây còn có lá. Chú cá vẫn đang bơi, sao em cứ mải chơi. Chẳng chịu yêu anh thế!",
+    "Em nhà ở đâu thế? Cứ tới lưu trong tim anh không biết đường về nhà à?",
+    "Cuộc đời anh vốn là một đường thẳng, chỉ vì gặp em mà rẽ ngang.",
+    "Với thế giới em chỉ là một người, nhưng với anh, em là cả thế giới.",
+    "Em có thể đừng cười nữa được không, da anh đen hết rồi.",
+    "Anh đây chẳng thích nhiều lời, nhìn em là biết cả đời của anh.",
+    "Cảm lạnh có thể do gió, nhưng, cảm nắng thì chắc chắn do em.",
+    "Trứng rán cần mỡ, bắp cần bơ, yêu không cần cớ, cần em cơ!",
+    "Cafe đắng thêm đường sẽ ngọt, còn cuộc đời anh thêm em sẽ hạnh phúc.",
+    "Giữa cuộc đời hàng ngàn cám dỗ, nhưng, anh vẫn chỉ cần bến đỗ là em.",
+    "Có người rủ anh đi ăn tối, nhưng anh từ chối vì thực đơn không có em.",
+    "Em có biết vì sao đầu tuần lại bắt đầu bằng thứ hai không, bởi vì em là thứ nhất!",
+    "Oxy là nguồn sống của nhân loại, còn em chính là nguồn sống của anh.",
+    "Em bị cận thị à? Nếu không tại sao không nhìn thấy anh thích em chứ?",
+    "Hôm qua anh gặp ác mộng vì trong giấc mộng đó không có em.",
+    "Uống nhầm một ánh mắt, cơn say theo cả đời, thương nhầm một nụ cười, cả một đời phiêu lãng.",
+    "Dạo này em có thấy mỏi chân không, sao cứ đi mãi trong đầu anh thế?",
+    "Hình như em thích trà sữa lắm phải không, anh cũng thích em như thế đấy.",
+    "Nếu em là nước mắt thì anh sẽ không bao giờ khóc để lạc mất em đâu.",
+    "Đôi mắt em còn xanh hơn cả Đại Tây Dương và anh thì bị lạc trên biển cả mất rồi.",
+    "Nếu nụ hôn là những bông tuyết thì anh sẽ gửi đến em một cơn bão tuyết",
+    "Phải chăng em là một ảo thuật gia, bởi mỗi khi anh nhìn em là mọi thứ xung quanh đều biến mất.",
+    "Anh có thể chụp ảnh em được không, để chứng minh với lũ bạn rằng thiên thần là có thật.",
+    "Anh có thể đi theo em được không, bởi anh được bố mẹ dạy rằng phải theo đuổi giấc mơ của mình.",
+    "Nếu khi anh nghĩ đến em mà có một ngôi sao biến mất, vậy chắc cả bầu trời này không còn sao."
+  ],
+  "musics": [
+    {
+      "title": "bông hoa",
+      "author": "Ca sĩx 1",
+      "url": "./assets/uploads/audio/file_modal_1786497397201_BNGHOACHNGTNTITNxVIETZREMIX-HUYVC_XANHAUANHBITEMCHNGCNYUCNTHNG.mp3"
+    },
+    {
+      "title": "mây",
+      "author": "jank",
+      "url": "./assets/uploads/audio/file_modal_1786497024194_MyMixCcChill-JankSTyxCaoTri_LofiLyics_Hthtnxunthusang.mp3"
+    }
+  ]
+}

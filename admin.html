@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="vi-VN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuân Phương - Admin Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/admin.css">
+</head>
+<body>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-icon"><i class="ri-shield-user-fill"></i></div>
+            <h2>Mật khẩu quản trị</h2>
+            <p>Hệ thống yêu cầu mật khẩu để thực hiện các thay đổi trên máy chủ</p>
+            <input type="password" id="auth-password" placeholder="Nhập mật khẩu (Mặc định: admin)" onkeydown="if(event.key === 'Enter') loginAdmin()">
+            <button onclick="loginAdmin()">Xác nhận</button>
+        </div>
+    </div>
+
+    <!-- MAIN PANEL -->
+    <div id="admin-container">
+        <!-- MOBILE HEADER -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="ri-menu-2-line"></i></button>
+            <div class="mobile-logo"><i class="ri-settings-5-line"></i> XUÂN PHƯƠNG</div>
+            <button class="mobile-preview-btn" onclick="togglePreviewPanel()"><i class="ri-eye-line"></i></button>
+        </header>
+
+        <!-- BACKDROP FOR MOBILE SIDEBAR -->
+        <div id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+        <!-- SIDEBAR -->
+        <aside>
+            <div>
+                <div class="logo-area">
+                    <i class="ri-settings-5-line"></i>
+                    <h2>XUÂN PHƯƠNG</h2>
+                </div>
+                <div class="nav-menu">
+                    <div class="nav-item active" data-tab="info" onclick="switchTab('info')">
+                        <i class="ri-profile-line"></i> Thông tin cá nhân
+                    </div>
+                    <div class="nav-item" data-tab="resources" onclick="switchTab('resources')">
+                        <i class="ri-folder-open-line"></i> Quản lý tài nguyên
+                    </div>
+                    <div class="nav-item" data-tab="bio" onclick="switchTab('bio')">
+                        <i class="ri-book-open-line"></i> Tiểu sử (Bio)
+                    </div>
+                    <div class="nav-item" data-tab="lockscreen" onclick="switchTab('lockscreen')">
+                        <i class="ri-lock-screen-line"></i> Nền & Màn hình khóa
+                    </div>
+                    <div class="nav-item" data-tab="payments" onclick="switchTab('payments')">
+                        <i class="ri-wallet-3-line"></i> Thanh toán (Payment)
+                    </div>
+                    <div class="nav-item" data-tab="gallery" onclick="switchTab('gallery')">
+                        <i class="ri-image-line"></i> Thư viện ảnh
+                    </div>
+                    <div class="nav-item" data-tab="musics" onclick="switchTab('musics')">
+                        <i class="ri-music-2-line"></i> Nhạc nền (Music)
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <a href="/" target="_blank" class="action-btn-outline">
+                    <i class="ri-external-link-line"></i> Xem trang chính
+                </a>
+                <button onclick="logoutAdmin()" class="action-btn-outline" style="color: var(--danger);">
+                    <i class="ri-logout-box-r-line"></i> Đăng xuất
+                </button>
+            </div>
+        </aside>
+
+        <!-- EDITOR CONTENT -->
+        <main>
+            <div class="editor-panel">
+                
+                <!-- TAB 1: THÔNG TIN CÁ NHÂN -->
+                <div class="tab-content active" id="tab-info">
+                    <div class="panel-header">
+                        <h1>Thông tin cá nhân</h1>
+                        <p>Quản lý các thông tin cơ bản nhất hiển thị ở đầu trang cá nhân</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-user-settings-line"></i>Thông tin cơ bản</div>
+                        
+                        <div class="form-group">
+                            <label>Ảnh đại diện (Avatar)</label>
+                            <div class="upload-wrapper" style="gap: 1.5rem; align-items: center;">
+                                <img src="" alt="Avatar Preview" class="avatar-preview-circle" style="width: 80px; height: 80px;" id="preview-form-avatar">
+                                <button class="btn-add" onclick="openMediaSelector('avatar_url', 'image')"><i class="ri-folder-image-line"></i> Chọn từ thư viện</button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tên hiển thị</label>
+                                <input type="text" id="input-author-name" oninput="updateMockupText('author_name', this.value)">
+                            </div>
+                            <div class="form-group">
+                                <label>Vị trí địa lý</label>
+                                <input type="text" id="input-location" oninput="updateMockupText('location', this.value)">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Trạng thái (Slogan)</label>
+                            <input type="text" id="input-slogan" oninput="updateMockupText('slogan', this.value)">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Liên kết Github</label>
+                            <input type="text" id="input-github" oninput="updateMockupText('github_url', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: QUẢN LÝ TÀI NGUYÊN (MEDIA LIBRARY) -->
+                <div class="tab-content" id="tab-resources">
+                    <div class="panel-header">
+                        <h1>Quản lý tài nguyên</h1>
+                        <p>Tải lên, tổ chức và quản lý hình ảnh, video, âm thanh của trang cá nhân</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-upload-cloud-2-line"></i>Tải lên tài nguyên mới</div>
+                        <div class="upload-zone" style="padding: 2rem;" onclick="document.getElementById('file-resource-upload').click()">
+                            <i class="ri-folder-add-fill" style="font-size:2.5rem; color:var(--primary);"></i>
+                            <span style="font-weight: 500;">Kéo thả hoặc click để tải lên ảnh, video, âm thanh (.mp3)</span>
+                            <span style="font-size:0.75rem;">(Hệ thống tự động phân loại thư mục lưu trữ)</span>
+                            <input type="file" id="file-resource-upload" accept="image/*,video/mp4,audio/mpeg,audio/mp3" multiple onchange="uploadResourceFiles(this)">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="resource-manager-header">
+                            <div class="resource-filters">
+                                <button class="resource-filter-btn active" data-filter="all" onclick="filterResources('all')">Tất cả</button>
+                                <button class="resource-filter-btn" data-filter="image" onclick="filterResources('image')">Hình ảnh</button>
+                                <button class="resource-filter-btn" data-filter="video" onclick="filterResources('video')">Video</button>
+                                <button class="resource-filter-btn" data-filter="audio" onclick="filterResources('audio')">Âm thanh</button>
+                            </div>
+                            <input type="text" class="resource-search-input" id="resource-search" placeholder="Tìm kiếm tài nguyên..." oninput="searchResources(this.value)">
+                        </div>
+                        <div class="scrollable-list-wrapper" style="max-height: 500px;">
+                            <div class="resource-grid" id="resources-grid-container">
+                                <!-- Dynamic resources cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: TIỂU SỬ (BIO) -->
+                <div class="tab-content" id="tab-bio">
+                    <div class="panel-header">
+                        <h1>Tiểu sử (Bio)</h1>
+                        <p>Chỉnh sửa các thẻ giới thiệu ngành nghề và các đoạn văn bản mô tả bản thân</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-book-open-line"></i>Nhãn nghề nghiệp & Giới thiệu ngắn</div>
+                        
+                        <div class="form-group">
+                            <label>Nhãn nghề nghiệp (hỗ trợ thẻ HTML như &lt;del&gt;)</label>
+                            <input type="text" id="input-bio-subtitle" oninput="updateMockupText('bio_subtitle', this.value)">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span><i class="ri-paragraph"></i>Các đoạn văn giới thiệu</span>
+                            <button class="btn-add-top" onclick="addBioParagraph()"><i class="ri-add-line"></i> Thêm mới</button>
+                        </div>
+                        <div class="scrollable-list-wrapper">
+                            <div class="dynamic-list" id="bio-paragraphs-list">
+                                <!-- Dynamic bio items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: MÀN HÌNH CHỜ (LOCKSCREEN) -->
+                <div class="tab-content" id="tab-lockscreen">
+                    <div class="panel-header">
+                        <h1>Hình nền & Màn hình khóa</h1>
+                        <p>Quản lý các video, hình ảnh chờ làm hình nền động cho PC và Điện thoại</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-movie-line"></i>Video/Ảnh nền chờ</div>
+                        
+                        <div class="form-group">
+                            <label>Video nền cho Máy tính (PC Video)</label>
+                            <div class="form-row" style="gap: 0.5rem; align-items: center; margin-bottom: 0;">
+                                <input type="text" id="input-pc-video" style="flex-grow: 1;" readonly placeholder="Chưa chọn video máy tính">
+                                <button class="btn-add" style="flex-shrink: 0;" onclick="openMediaSelector('pc_video', 'video')"><i class="ri-video-line"></i> Chọn video</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Video nền cho Điện thoại (Mobile Video)</label>
+                            <div class="form-row" style="gap: 0.5rem; align-items: center; margin-bottom: 0;">
+                                <input type="text" id="input-mb-video" style="flex-grow: 1;" readonly placeholder="Chưa chọn video điện thoại">
+                                <button class="btn-add" style="flex-shrink: 0;" onclick="openMediaSelector('mobile_video', 'video')"><i class="ri-video-line"></i> Chọn video</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-lock-unlock-line"></i>Thông tin màn hình khóa</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tiêu đề màn hình khóa</label>
+                                <input type="text" id="input-lock-title" oninput="updateMockupText('lockscreen_title', this.value)">
+                            </div>
+                            <div class="form-group">
+                                <label>Logo màn hình khóa (Ảnh vuông)</label>
+                                <div class="upload-wrapper" style="gap:0.75rem; align-items: center;">
+                                    <img src="" alt="Lock logo" class="avatar-preview-circle" style="width:38px; height:38px;" id="preview-form-lock-logo">
+                                    <button class="btn-add" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="openMediaSelector('lockscreen_logo', 'image')"><i class="ri-folder-image-line"></i> Chọn Logo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span><i class="ri-chat-smile-3-line"></i>Danh sách câu thả thính (Lockscreen text)</span>
+                            <button class="btn-add-top" onclick="addPickupLine()"><i class="ri-add-line"></i> Thêm mới</button>
+                        </div>
+                        <div class="scrollable-list-wrapper">
+                            <div class="dynamic-list" id="pickup-lines-list">
+                                <!-- Dynamic items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: THANH TOÁN (PAYMENTS) -->
+                <div class="tab-content" id="tab-payments">
+                    <div class="panel-header">
+                        <h1>Tài khoản thanh toán</h1>
+                        <p>Quản lý các tài khoản ngân hàng, ví điện tử hiển thị trên trang</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span><i class="ri-bank-card-line"></i>Danh sách ngân hàng / Ví điện tử</span>
+                            <button class="btn-add-top" onclick="addPaymentItem()"><i class="ri-add-line"></i> Thêm mới</button>
+                        </div>
+                        <div class="scrollable-list-wrapper">
+                            <div class="dynamic-list" id="payments-list-container">
+                                <!-- Dynamic items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: THƯ VIỆN ẢNH (GALLERY) -->
+                <div class="tab-content" id="tab-gallery">
+                    <div class="panel-header">
+                        <h1>Thư viện ảnh</h1>
+                        <p>Quản lý các hình ảnh và ảnh động GIF trong bộ sưu tập chính</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-image-add-line"></i>Thêm ảnh vào bộ sưu tập</div>
+                        <button class="btn-add" style="width: 100%; padding: 1.5rem; border: 2px dashed var(--border-color); background: transparent; justify-content: center; flex-direction: column; gap: 0.5rem; align-self: stretch;" onclick="openMediaSelectorForGallery()">
+                            <i class="ri-image-add-fill" style="font-size:2rem; color:var(--primary);"></i>
+                            <span style="font-weight: 500;">Chọn ảnh từ Thư viện tài nguyên</span>
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><i class="ri-images-line"></i>Các hình ảnh hiện có</div>
+                        <div class="scrollable-list-wrapper" style="max-height: 400px;">
+                            <div class="picture-admin-grid" id="gallery-pictures-container">
+                                <!-- Pictures loaded from config -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: NHẠC NỀN -->
+                <div class="tab-content" id="tab-musics">
+                    <div class="panel-header">
+                        <h1>Nhạc nền (Music Player)</h1>
+                        <p>Quản lý danh sách các bài hát phát tự động trên trang cá nhân của bạn</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">
+                            <span><i class="ri-music-fill"></i>Danh sách bài hát</span>
+                            <button class="btn-add-top" onclick="addMusicItem()"><i class="ri-add-line"></i> Thêm bài hát</button>
+                        </div>
+                        <div class="scrollable-list-wrapper" style="max-height: 420px;">
+                            <div class="dynamic-list" id="musics-list-container">
+                                <!-- Dynamic music items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height: 100px;"></div>
+            </div>
+
+            <!-- PREVIEW DEVICE (LIVE PREVIEW) -->
+            <div class="preview-panel" id="preview-panel-container">
+                <div class="preview-header">
+                    <span>XEM TRƯỚC BẢN THỬ</span>
+                    <div style="display: flex; gap: 0.4rem;">
+                        <div class="preview-toggle-container">
+                            <button class="preview-toggle-btn active" id="btn-toggle-mobile" onclick="setDeviceView('mobile')"><i class="ri-smartphone-line"></i> Mobile</button>
+                            <button class="preview-toggle-btn" id="btn-toggle-pc" onclick="setDeviceView('pc')"><i class="ri-computer-line"></i> PC</button>
+                        </div>
+                        <div class="preview-toggle-container">
+                            <button class="preview-toggle-btn active" id="btn-toggle-home" onclick="setPreviewView('home')">Home</button>
+                            <button class="preview-toggle-btn" id="btn-toggle-lock" onclick="setPreviewView('lock')">Lock</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMARTPHONE / BROWSER FRAME -->
+                <div class="phone-frame" id="preview-device-frame">
+                    <div class="phone-notch"></div>
+                    
+                    <!-- Top MacOS Browser Bar for PC Mockup -->
+                    <div class="browser-bar">
+                        <div class="browser-buttons">
+                            <div class="browser-btn red"></div>
+                            <div class="browser-btn yellow"></div>
+                            <div class="browser-btn green"></div>
+                        </div>
+                        <div class="browser-address-bar">https://xuanphuong.com</div>
+                    </div>
+                    
+                    <div class="phone-content">
+                        
+                        <!-- VIEW 1: HOME SCREEN PREVIEW -->
+                        <div class="mock-home" id="mock-view-home">
+                            <img src="" alt="Avatar" class="mock-avatar" id="mock-avatar">
+                            <div class="mock-name" id="mock-name">Xuân Phương</div>
+                            <div class="mock-slogan" id="mock-slogan">Slogan text</div>
+                            <div class="mock-details">
+                                <span><i class="ri-map-pin-line"></i> <span id="mock-location">Hà Nội</span></span>
+                                <span><i class="ri-github-fill"></i> Github</span>
+                            </div>
+                            
+                            <!-- Bio Section Mock -->
+                            <div class="mock-section">
+                                <div class="mock-section-title">Bio</div>
+                                <div class="mock-section-content">
+                                    <p class="mock-bio-p" style="font-weight: 500;" id="mock-bio-subtitle">Developer</p>
+                                    <div id="mock-bio-paragraphs"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Section Mock -->
+                            <div class="mock-section">
+                                <div class="mock-section-title">Payment</div>
+                                <div class="mock-section-content">
+                                    <div class="mock-payment-list" id="mock-payments"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Picture Section Mock -->
+                            <div class="mock-section">
+                                <div class="mock-section-title">Picture</div>
+                                <div class="mock-section-content">
+                                    <div class="mock-picture-grid" id="mock-pictures"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="height: 40px;"></div>
+                        </div>
+
+                        <!-- VIEW 2: LOCK SCREEN PREVIEW -->
+                        <div class="mock-lockscreen" id="mock-view-lock">
+                            <video class="mock-lock-video-bg" id="mock-lock-video" autoplay loop muted playsinline></video>
+                            <div class="mock-lock-time" id="mock-lock-time">00:00</div>
+                            <div class="mock-lock-date">Thứ Tư, 12 Tháng 8</div>
+                            <div class="mock-lock-info">
+                                <img src="" alt="Logo" class="mock-lock-logo" id="mock-lock-logo">
+                                <div class="mock-lock-title" id="mock-lock-title">Xuân Phương</div>
+                                <div class="mock-lock-desc" id="mock-lock-desc">Đang tải câu thính...</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- STICKY ACTION BAR -->
+    <div class="sticky-bar">
+        <button class="action-btn-outline" onclick="loadConfig()" style="border-radius:0.75rem; padding: 0.75rem 1.5rem;">
+            <i class="ri-refresh-line"></i> Hủy & Tải lại
+        </button>
+        <button class="btn-primary" onclick="saveChanges()">
+            <i class="ri-save-line"></i> Lưu thay đổi
+        </button>
+    </div>
+
+    <!-- MODAL BỘ CHỌN TÀI NGUYÊN (MEDIA SELECTOR MODAL) -->
+    <div class="modal-overlay" id="media-selector-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="media-modal-title">Chọn tài nguyên</h3>
+                <button class="modal-close-btn" onclick="closeMediaSelector()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="resource-manager-header" style="margin-bottom: 0;">
+                    <div class="resource-filters" id="modal-resource-filters">
+                        <!-- Sẽ sinh động bộ lọc qua JS -->
+                    </div>
+                    <input type="text" class="resource-search-input" id="modal-resource-search" placeholder="Tìm kiếm tài nguyên..." oninput="searchModalResources(this.value)">
+                </div>
+                <div style="flex-grow: 1; overflow-y: auto; max-height: 400px; padding-right: 5px;">
+                    <div class="resource-grid" id="modal-resources-grid">
+                        <!-- Thẻ card tài nguyên -->
+                    </div>
+                </div>
+                <!-- Vùng tải lên nhanh ngay tại modal -->
+                <div class="upload-zone" style="padding: 1rem; border: 2px dashed var(--border-color); flex-shrink: 0;" onclick="document.getElementById('modal-file-upload').click()">
+                    <span style="font-size: 0.8rem; font-weight: 500; cursor: pointer;"><i class="ri-upload-2-line"></i> Tải lên tệp mới trực tiếp tại đây</span>
+                    <input type="file" id="modal-file-upload" accept="image/*,video/mp4,audio/mpeg,audio/mp3" style="display:none;" onchange="uploadResourceFromModal(this)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn-outline" onclick="closeMediaSelector()">Hủy bỏ</button>
+                <button class="action-btn" id="modal-btn-select" disabled onclick="confirmMediaSelection()">Chọn tài nguyên</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentConfig = null;
+        let originalConfigJson = null;
+        let tempUploadBlobs = {};
+        let filesToUpload = {}; 
+        let adminToken = localStorage.getItem('admin_token') || '';
+
+        // Khởi động
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            updateTime();
+            setInterval(updateTime, 1000);
+            setInterval(rotateMockupQuote, 4000);
+        });
+
+        // Xác thực
+        function checkAuth() {
+            if (adminToken === 'admin') {
+                document.getElementById('auth-overlay').classList.add('hidden');
+                loadConfig();
+            } else {
+                document.getElementById('auth-overlay').classList.remove('hidden');
+                document.getElementById('auth-password').focus();
+            }
+        }
+
+        function loginAdmin() {
+            const password = document.getElementById('auth-password').value;
+            if (password === 'admin') {
+                adminToken = 'admin';
+                localStorage.setItem('admin_token', 'admin');
+                showToast('Đăng nhập quản trị thành công!', 'success');
+                checkAuth();
+            } else {
+                showToast('Mật khẩu không chính xác!', 'error');
+                document.getElementById('auth-password').value = '';
+            }
+        }
+
+        function logoutAdmin() {
+            adminToken = '';
+            localStorage.removeItem('admin_token');
+            showToast('Đã đăng xuất khỏi phiên làm việc!', 'success');
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        // Tải cấu hình từ API
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/config');
+                if (!res.ok) throw new Error('Không thể tải cấu hình');
+                currentConfig = await res.json();
+                originalConfigJson = JSON.stringify(currentConfig);
+                
+                tempUploadBlobs = {};
+                filesToUpload = {};
+                
+                populateForm();
+                updateMockup();
+                fetchResources(); // Nạp danh sách tài nguyên tải lên
+                showToast('Đã tải cấu hình mới nhất từ máy chủ!', 'success');
+            } catch (err) {
+                showToast('Lỗi khi nạp dữ liệu: ' + err.message, 'error');
+            }
+        }
+
+        // Đổ dữ liệu vào biểu mẫu chỉnh sửa
+        function populateForm() {
+            if (!currentConfig) return;
+
+            // Tab 1: Info (Thiết lập một lần)
+            document.getElementById('preview-form-avatar').src = currentConfig.avatar_url;
+            document.getElementById('input-author-name').value = currentConfig.author_name;
+            document.getElementById('input-location').value = currentConfig.location;
+            document.getElementById('input-slogan').value = currentConfig.slogan;
+            document.getElementById('input-github').value = currentConfig.github_url;
+
+            // Tab 2: Bio Subtitle
+            document.getElementById('input-bio-subtitle').value = currentConfig.bio_subtitle;
+
+            // Tab 3: Lockscreen Title & Logo
+            document.getElementById('input-lock-title').value = currentConfig.lockscreen_title;
+            document.getElementById('preview-form-lock-logo').src = currentConfig.lockscreen_logo;
+            document.getElementById('input-pc-video').value = currentConfig.pc_video || '';
+            document.getElementById('input-mb-video').value = currentConfig.mobile_video || '';
+            
+            // Vẽ độc lập từng phần động để tránh reset khi sửa phần này mà thêm phần kia
+            renderBioParagraphs();
+            renderPickupLines();
+            renderPayments();
+            renderAdminGallery();
+            renderMusics();
+        }
+
+        // --- CÁC HÀM RENDER KHU VỰC ĐỘC LẬP (FIX TRÙNG LẶP / RESET CHỮ) ---
+
+        // Bio Paragraphs
+        function renderBioParagraphs() {
+            const bioList = document.getElementById('bio-paragraphs-list');
+            bioList.innerHTML = '';
+            currentConfig.bio_paragraphs.forEach((p, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <textarea style="flex-grow: 1;" oninput="updateBioParagraph(${idx}, this.value)">${p}</textarea>
+                    <button class="btn-remove" onclick="removeBioParagraph(${idx})"><i class="ri-delete-bin-line"></i></button>
+                `;
+                bioList.appendChild(div);
+            });
+        }
+
+        function updateBioParagraph(index, val) {
+            currentConfig.bio_paragraphs[index] = val;
+            updateMockup();
+        }
+
+        function addBioParagraph() {
+            currentConfig.bio_paragraphs.unshift("Dòng giới thiệu mới");
+            renderBioParagraphs();
+            updateMockup();
+        }
+
+        function removeBioParagraph(index) {
+            currentConfig.bio_paragraphs.splice(index, 1);
+            renderBioParagraphs();
+            updateMockup();
+        }
+
+        // Pickup Lines (Thả thính)
+        function renderPickupLines() {
+            const quotesList = document.getElementById('pickup-lines-list');
+            quotesList.innerHTML = '';
+            currentConfig.pickup_lines.forEach((quote, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <input type="text" style="flex-grow: 1;" value="${quote}" oninput="updatePickupLine(${idx}, this.value)">
+                    <button class="btn-remove" onclick="removePickupLine(${idx})"><i class="ri-delete-bin-line"></i></button>
+                `;
+                quotesList.appendChild(div);
+            });
+        }
+
+        function updatePickupLine(index, val) {
+            currentConfig.pickup_lines[index] = val;
+            updateMockup();
+        }
+
+        function addPickupLine() {
+            currentConfig.pickup_lines.unshift("Một câu thả thính ngọt ngào mới");
+            renderPickupLines();
+            updateMockup();
+        }
+
+        function removePickupLine(index) {
+            currentConfig.pickup_lines.splice(index, 1);
+            renderPickupLines();
+            updateMockup();
+        }
+
+        // Payments
+        function renderPayments() {
+            const payList = document.getElementById('payments-list-container');
+            payList.innerHTML = '';
+            currentConfig.payments.forEach((pay, idx) => {
+                const previewId = `preview-pay-icon-${idx}`;
+                const fileId = `file-pay-icon-${idx}`;
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <div class="payment-item-inputs">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tên Ngân hàng / Ví</label>
+                                <input type="text" value="${pay.bank_name}" oninput="updatePaymentField(${idx}, 'bank_name', this.value)">
+                            </div>
+                            <div class="form-group">
+                                <label>Chủ tài khoản</label>
+                                <input type="text" value="${pay.owner_name}" oninput="updatePaymentField(${idx}, 'owner_name', this.value)">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Số tài khoản</label>
+                                <input type="text" value="${pay.account_number}" oninput="updatePaymentField(${idx}, 'account_number', this.value)">
+                            </div>
+                            <div class="form-group">
+                                <label>Icon / Logo</label>
+                                <div class="upload-wrapper" style="gap: 0.5rem; align-items: center;">
+                                    <img src="${pay.bank_icon}" class="avatar-preview-circle" style="width: 32px; height: 32px;" id="${previewId}">
+                                    <button class="btn-add" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;" onclick="openMediaSelectorForPayment(${idx}, '${previewId}')"><i class="ri-image-line"></i> Chọn Icon</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-remove" style="margin-left: 0.5rem;" onclick="removePaymentItem(${idx})"><i class="ri-delete-bin-line"></i></button>
+                `;
+                payList.appendChild(div);
+            });
+        }
+
+        function updatePaymentField(index, field, val) {
+            currentConfig.payments[index][field] = val;
+            updateMockup();
+        }
+
+        function addPaymentItem() {
+            currentConfig.payments.unshift({
+                "bank_name": "Tên ngân hàng",
+                "bank_icon": "./assets/img/icon/acb.png",
+                "owner_name": "Tên chủ tài khoản",
+                "account_number": "Số tài khoản"
+            });
+            renderPayments();
+            updateMockup();
+        }
+
+        function removePaymentItem(index) {
+            currentConfig.payments.splice(index, 1);
+            renderPayments();
+            updateMockup();
+        }
+
+        // Render các ảnh nhỏ trong quản lý gallery
+        function renderAdminGallery() {
+            const container = document.getElementById('gallery-pictures-container');
+            container.innerHTML = '';
+            currentConfig.pictures.forEach((pic, idx) => {
+                const card = document.createElement('div');
+                card.className = 'picture-admin-card';
+                card.innerHTML = `
+                    <img src="${pic}" alt="Gallery Pic">
+                    <div class="delete-overlay" onclick="deleteGalleryPicture(${idx})">
+                        <i class="ri-delete-bin-line"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteGalleryPicture(index) {
+            currentConfig.pictures.splice(index, 1);
+            renderAdminGallery();
+            updateMockup();
+        }
+
+        // --- QUẢN LÝ NHẠC NỀN (MUSIC MANAGEMENT) ---
+        function renderMusics() {
+            const musicList = document.getElementById('musics-list-container');
+            if (!musicList) return;
+            musicList.innerHTML = '';
+            
+            if (!currentConfig.musics) {
+                currentConfig.musics = [];
+            }
+            
+            currentConfig.musics.forEach((song, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <div class="payment-item-inputs" style="flex-grow: 1;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tên bài hát</label>
+                                <input type="text" value="${song.title || ''}" oninput="updateMusicField(${idx}, 'title', this.value)" placeholder="Ví dụ: Nếu Lúc Đó">
+                            </div>
+                            <div class="form-group">
+                                <label>Ca sĩ / Nghệ sĩ</label>
+                                <input type="text" value="${song.author || ''}" oninput="updateMusicField(${idx}, 'author', this.value)" placeholder="Ví dụ: tlinh">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Đường dẫn bài hát (URL .mp3 hoặc chọn từ thư viện)</label>
+                            <div class="upload-wrapper" style="gap: 0.5rem;">
+                                <input type="text" style="flex-grow: 1;" id="music-url-${idx}" value="${song.url || ''}" oninput="updateMusicField(${idx}, 'url', this.value)" placeholder="Dán link bài hát .mp3 hoặc chọn từ thư viện">
+                                <button class="btn-add" style="flex-shrink: 0;" onclick="openMediaSelectorForMusic(${idx})"><i class="ri-music-2-line"></i> Chọn tệp</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-remove" style="margin-left: 0.5rem;" onclick="removeMusicItem(${idx})"><i class="ri-delete-bin-line"></i></button>
+                `;
+                musicList.appendChild(div);
+            });
+        }
+
+        function updateMusicField(index, field, val) {
+            if (currentConfig && currentConfig.musics) {
+                currentConfig.musics[index][field] = val;
+            }
+        }
+
+        function addMusicItem() {
+            if (!currentConfig.musics) currentConfig.musics = [];
+            currentConfig.musics.unshift({
+                "title": "Tên bài hát mới",
+                "author": "Ca sĩ",
+                "url": ""
+            });
+            renderMusics();
+        }
+
+        function removeMusicItem(index) {
+            if (currentConfig.musics) {
+                currentConfig.musics.splice(index, 1);
+                renderMusics();
+            }
+        }
+
+        // --- CÁC HÀM XỬ LÝ TẢI FILE TẠM THỜI (XEM TRƯỚC LẬP TỨC) ---
+
+        function previewImageFile(input, previewElementId, configKey) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                filesToUpload[configKey] = file;
+                const blobUrl = URL.createObjectURL(file);
+                tempUploadBlobs[configKey] = blobUrl;
+
+                document.getElementById(previewElementId).src = blobUrl;
+                currentConfig[configKey] = blobUrl;
+                updateMockup();
+            }
+        }
+
+        function previewVideoFile(input, configKey) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                filesToUpload[configKey] = file;
+                const blobUrl = URL.createObjectURL(file);
+                tempUploadBlobs[configKey] = blobUrl;
+
+                const labelId = configKey === 'pc_video' ? 'label-pc-video' : 'label-mb-video';
+                document.getElementById(labelId).innerText = `Đã chọn: ${file.name}`;
+                
+                currentConfig[configKey] = blobUrl;
+                updateMockup();
+                
+                if (configKey === 'mobile_video' && document.getElementById('mock-view-lock').classList.contains('active')) {
+                    document.getElementById('mock-lock-video').src = blobUrl;
+                    document.getElementById('mock-lock-video').play();
+                }
+                
+                showToast(`Đã nạp video ${file.name} vào xem trước!`, 'success');
+            }
+        }
+
+        // --- CẬP NHẬT MOCKUP XEM TRƯỚC (LIVE PREVIEW) ---
+
+        function updateMockupText(key, value) {
+            if (currentConfig) {
+                currentConfig[key] = value;
+                updateMockup();
+            }
+        }
+
+        function updateMockup() {
+            if (!currentConfig) return;
+
+            // 1. Home Mockup
+            document.getElementById('mock-avatar').src = currentConfig.avatar_url;
+            document.getElementById('mock-name').innerHTML = `${currentConfig.author_name} <img src="./assets/img/icon/tick.png">`;
+            document.getElementById('mock-slogan').innerHTML = currentConfig.slogan;
+            document.getElementById('mock-location').innerText = currentConfig.location;
+            document.getElementById('mock-bio-subtitle').innerHTML = currentConfig.bio_subtitle;
+
+            // Bio description paragraphs
+            const bioP = document.getElementById('mock-bio-paragraphs');
+            bioP.innerHTML = '';
+            currentConfig.bio_paragraphs.forEach(text => {
+                const p = document.createElement('p');
+                p.className = 'mock-bio-p';
+                p.innerHTML = text;
+                bioP.appendChild(p);
+            });
+
+            // Payments
+            const payDiv = document.getElementById('mock-payments');
+            payDiv.innerHTML = '';
+            currentConfig.payments.forEach(pay => {
+                const a = document.createElement('div');
+                a.className = 'mock-payment-item';
+                a.innerHTML = `
+                    <img src="${pay.bank_icon}">
+                    <div>
+                        <div class="mock-payment-name">${pay.bank_name}</div>
+                        <div class="mock-payment-acc">${pay.account_number}</div>
+                    </div>
+                `;
+                payDiv.appendChild(a);
+            });
+
+            // Pictures
+            const picDiv = document.getElementById('mock-pictures');
+            picDiv.innerHTML = '';
+            currentConfig.pictures.slice(0, 4).forEach(pic => {
+                const div = document.createElement('div');
+                div.className = 'mock-picture-item';
+                div.innerHTML = `<img src="${pic}">`;
+                picDiv.appendChild(div);
+            });
+
+            // 2. Lockscreen Mockup
+            document.getElementById('mock-lock-logo').src = currentConfig.lockscreen_logo;
+            document.getElementById('mock-lock-title').innerText = currentConfig.lockscreen_title;
+            
+            // Set video source dựa theo chế độ xem (Mobile/PC)
+            const lockVideo = document.getElementById('mock-lock-video');
+            const activeVideoSrc = document.getElementById('preview-panel-container').classList.contains('pc-mode') 
+                ? currentConfig.pc_video 
+                : currentConfig.mobile_video;
+
+            if (lockVideo.src !== activeVideoSrc) {
+                lockVideo.src = activeVideoSrc;
+                lockVideo.play().catch(() => {});
+            }
+        }
+
+        // Tự động xoay vòng câu thả thính trong bản xem trước Lock Screen
+        let quoteIndex = 0;
+        function rotateMockupQuote() {
+            if (!currentConfig || !currentConfig.pickup_lines || currentConfig.pickup_lines.length === 0) return;
+            const desc = document.getElementById('mock-lock-desc');
+            if (!desc) return;
+            
+            quoteIndex = (quoteIndex + 1) % currentConfig.pickup_lines.length;
+            const quote = currentConfig.pickup_lines[quoteIndex];
+            
+            desc.style.opacity = 0;
+            setTimeout(() => {
+                desc.innerText = quote;
+                desc.style.opacity = 1;
+            }, 300);
+        }
+
+        // --- CÁC HÀM TIỆN ÍCH HỆ THỐNG ---
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+
+            if (tabId === 'lockscreen') {
+                setPreviewView('lock');
+            } else {
+                setPreviewView('home');
+            }
+
+            // Đóng menu và xem trước khi chuyển tab trên Mobile
+            const aside = document.querySelector('aside');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const panel = document.getElementById('preview-panel-container');
+            if (aside) aside.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
+            if (panel) panel.classList.remove('active');
+            
+            const previewBtnIcon = document.querySelector('.mobile-preview-btn i');
+            if (previewBtnIcon) {
+                previewBtnIcon.className = 'ri-eye-line';
+            }
+        }
+
+        // --- HÀM DI ĐỘNG (MOBILE LAYOUT TOGGLES) ---
+        function toggleSidebar() {
+            const aside = document.querySelector('aside');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (aside && backdrop) {
+                aside.classList.toggle('active');
+                if (aside.classList.contains('active')) {
+                    backdrop.classList.add('active');
+                } else {
+                    backdrop.classList.remove('active');
+                }
+            }
+        }
+
+        function togglePreviewPanel() {
+            const panel = document.getElementById('preview-panel-container');
+            if (panel) {
+                panel.classList.toggle('active');
+                const previewBtnIcon = document.querySelector('.mobile-preview-btn i');
+                if (previewBtnIcon) {
+                    if (panel.classList.contains('active')) {
+                        previewBtnIcon.className = 'ri-eye-off-line';
+                        showToast('Đang hiển thị bản xem trước!', 'success');
+                    } else {
+                        previewBtnIcon.className = 'ri-eye-line';
+                    }
+                }
+            }
+        }
+
+        // Đổi chế độ giả lập thiết bị (Mobile / PC)
+        function setDeviceView(device) {
+            document.getElementById('btn-toggle-mobile').classList.remove('active');
+            document.getElementById('btn-toggle-pc').classList.remove('active');
+            
+            const panel = document.getElementById('preview-panel-container');
+            
+            if (device === 'mobile') {
+                document.getElementById('btn-toggle-mobile').classList.add('active');
+                panel.classList.remove('pc-mode');
+            } else {
+                document.getElementById('btn-toggle-pc').classList.add('active');
+                panel.classList.add('pc-mode');
+            }
+            
+            // Re-render video source to match selected layout
+            updateMockup();
+        }
+
+        function setPreviewView(view) {
+            document.getElementById('btn-toggle-home').classList.remove('active');
+            document.getElementById('btn-toggle-lock').classList.remove('active');
+            document.getElementById('mock-view-home').style.display = 'none';
+            document.getElementById('mock-view-lock').classList.remove('active');
+
+            if (view === 'home') {
+                document.getElementById('btn-toggle-home').classList.add('active');
+                document.getElementById('mock-view-home').style.display = 'flex';
+            } else {
+                document.getElementById('btn-toggle-lock').classList.add('active');
+                document.getElementById('mock-view-lock').classList.add('active');
+                document.getElementById('mock-lock-video').play().catch(() => {});
+            }
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            const mockTime = document.getElementById('mock-lock-time');
+            if (mockTime) mockTime.innerText = `${hours}:${minutes}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? 'ri-checkbox-circle-fill' : 'ri-error-warning-fill';
+            
+            toast.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // --- CÁC HÀM LƯU THAY ĐỔI LÊN MÁY CHỦ (SAVE API) ---
+
+        async function saveChanges() {
+            if (!currentConfig) return;
+
+            // Loại bỏ các blob URL tạm thời nếu còn sót lại trong danh sách ảnh
+            currentConfig.pictures = currentConfig.pictures.filter(pic => !pic.startsWith('blob:'));
+
+            // Gửi tệp tin cấu hình JSON hoàn chỉnh lên máy chủ
+            showToast('Đang đồng bộ cấu hình với máy chủ...', 'success');
+            try {
+                const configRes = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: JSON.stringify(currentConfig)
+                });
+
+                if (configRes.status === 401) {
+                    showToast('Phiên làm việc hết hạn hoặc mật khẩu không đúng!', 'error');
+                    logoutAdmin();
+                    return;
+                }
+
+                if (!configRes.ok) {
+                    const errorData = await configRes.json();
+                    throw new Error(errorData.error || 'Lỗi khi đồng bộ cấu hình');
+                }
+
+                showToast('Đã lưu mọi thay đổi thành công!', 'success');
+                
+                // Phát tin đồng bộ thời gian thực tới index.html
+                const bc = new BroadcastChannel('profile_updates');
+                bc.postMessage({ type: 'update' });
+                
+                loadConfig();
+            } catch (err) {
+                showToast('Lưu cấu hình thất bại: ' + err.message, 'error');
+            }
+        }
+
+        // --- QUẢN LÝ TÀI NGUYÊN & BỘ CHỌN HÌNH ẢNH/MEDIA ---
+        let allResources = [];
+        let resourceFilter = 'all';
+        let resourceSearch = '';
+        
+        let modalSelectedUrl = null;
+        let modalFilter = 'all';
+        let modalSearch = '';
+        let modalCallback = null;
+        let modalTargetField = null;
+
+        // Tải danh sách tài nguyên từ máy chủ
+        async function fetchResources() {
+            try {
+                const res = await fetch('/api/resources', {
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                if (!res.ok) throw new Error('Không thể lấy danh sách tài nguyên');
+                allResources = await res.json();
+                renderResourcesGrid();
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi lấy tài nguyên: ' + err.message, 'error');
+            }
+        }
+
+        // Vẽ danh sách tài nguyên chính
+        function renderResourcesGrid() {
+            const container = document.getElementById('resources-grid-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filtered = allResources.filter(item => {
+                const matchesFilter = resourceFilter === 'all' || item.type === resourceFilter;
+                const matchesSearch = item.name.toLowerCase().includes(resourceSearch.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--color-muted);">Không tìm thấy tài nguyên nào</div>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                
+                // Trình xem trước
+                let previewHtml = '';
+                if (item.type === 'image') {
+                    previewHtml = `<img src="${item.url}" alt="${item.name}">`;
+                } else if (item.type === 'video') {
+                    previewHtml = `<i class="ri-video-line" style="font-size: 2.5rem; color: var(--color-muted);"></i>`;
+                } else if (item.type === 'audio') {
+                    previewHtml = `<i class="ri-music-2-line" style="font-size: 2.5rem; color: var(--color-muted);"></i>`;
+                } else {
+                    previewHtml = `<i class="ri-file-3-line" style="font-size: 2.5rem; color: var(--color-muted);"></i>`;
+                }
+
+                const sizeKB = (item.size / 1024).toFixed(1) + ' KB';
+
+                card.innerHTML = `
+                    <div class="resource-preview-box">
+                        ${previewHtml}
+                    </div>
+                    <div class="resource-card-info">
+                        <div class="resource-card-name" title="${item.name}">${item.name}</div>
+                        <div class="resource-card-size">${sizeKB}</div>
+                    </div>
+                    <div class="resource-card-actions">
+                        <button class="resource-action-btn copy" title="Sao chép liên kết" onclick="copyToClipboard('${item.url}'); event.stopPropagation();">
+                            <i class="ri-file-copy-line"></i>
+                        </button>
+                        <button class="resource-action-btn delete" title="Xóa vĩnh viễn" onclick="deleteResource('${item.url}'); event.stopPropagation();">
+                            <i class="ri-delete-bin-line"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Tải lên tài nguyên mới trong tab Quản lý tài nguyên
+        async function uploadResourceFiles(input) {
+            if (!input.files || input.files.length === 0) return;
+
+            showToast(`Đang tải lên ${input.files.length} tệp tin...`, 'success');
+            const formData = new FormData();
+            Array.from(input.files).forEach((file, idx) => {
+                formData.append(`file_${idx}`, file);
+            });
+
+            try {
+                const res = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: formData
+                });
+                if (!res.ok) {
+                    const data = await res.json();
+                    throw new Error(data.error || 'Lỗi khi tải tệp lên');
+                }
+                showToast('Tải lên thành công!', 'success');
+                input.value = '';
+                fetchResources(); // Tải lại tài nguyên
+            } catch (err) {
+                showToast('Tải lên thất bại: ' + err.message, 'error');
+            }
+        }
+
+        // Xóa tài nguyên vật lý qua API
+        async function deleteResource(url) {
+            if (!confirm('Bạn có chắc chắn muốn xóa vĩnh viễn tệp này trên máy chủ? Hành động này sẽ tự động loại bỏ các đường dẫn liên kết đến tệp trong trang cá nhân.')) return;
+
+            try {
+                const res = await fetch(`/api/resources?url=${encodeURIComponent(url)}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                if (!res.ok) {
+                    const data = await res.json();
+                    throw new Error(data.error || 'Lỗi khi xóa tệp');
+                }
+                showToast('Đã xóa tệp tài nguyên thành công!', 'success');
+                
+                // Nạp lại cấu hình từ server (để đồng bộ các tham chiếu đã bị server tự động dọn dẹp)
+                await loadConfig();
+                
+                // Đồng bộ thời gian thực cho trang chủ
+                const bc = new BroadcastChannel('profile_updates');
+                bc.postMessage({ type: 'update' });
+                
+                fetchResources();
+            } catch (err) {
+                showToast('Xóa tệp thất bại: ' + err.message, 'error');
+            }
+        }
+
+        // Bộ lọc tài nguyên chính
+        function filterResources(type) {
+            resourceFilter = type;
+            const buttons = document.querySelectorAll('#tab-resources .resource-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === type) {
+                    btn.classList.add('active');
+                }
+            });
+            renderResourcesGrid();
+        }
+
+        // Tìm kiếm tài nguyên chính
+        function searchResources(query) {
+            resourceSearch = query;
+            renderResourcesGrid();
+        }
+
+        // --- BỘ CHỌN PHÂN HỆ MODAL (MEDIA SELECTOR) ---
+
+        function openMediaSelector(targetField, filterType, callback = null) {
+            modalTargetField = targetField;
+            modalFilter = filterType;
+            modalCallback = callback;
+            modalSelectedUrl = null;
+            modalSearch = '';
+            
+            document.getElementById('modal-resource-search').value = '';
+            document.getElementById('modal-btn-select').disabled = true;
+
+            // Render bộ lọc trong modal
+            const filtersContainer = document.getElementById('modal-resource-filters');
+            filtersContainer.innerHTML = '';
+            
+            const filterLabel = filterType === 'image' ? 'Hình ảnh' : (filterType === 'video' ? 'Video' : 'Âm thanh');
+            filtersContainer.innerHTML = `
+                <button class="resource-filter-btn active">${filterLabel}</button>
+            `;
+
+            // Cập nhật accept của input file trong modal dựa trên loại tài nguyên
+            const modalUploadInput = document.getElementById('modal-file-upload');
+            if (filterType === 'image') {
+                modalUploadInput.accept = 'image/*';
+            } else if (filterType === 'video') {
+                modalUploadInput.accept = 'video/mp4';
+            } else if (filterType === 'audio') {
+                modalUploadInput.accept = 'audio/mpeg,audio/mp3';
+            } else {
+                modalUploadInput.accept = '*/*';
+            }
+
+            // Mở modal
+            const modal = document.getElementById('media-selector-modal');
+            modal.classList.add('active');
+            
+            renderModalResourcesGrid();
+        }
+
+        function closeMediaSelector() {
+            document.getElementById('media-selector-modal').classList.remove('active');
+        }
+
+        function renderModalResourcesGrid() {
+            const container = document.getElementById('modal-resources-grid');
+            container.innerHTML = '';
+
+            const filtered = allResources.filter(item => {
+                const matchesFilter = item.type === modalFilter;
+                const matchesSearch = item.name.toLowerCase().includes(modalSearch.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--color-muted);">Không tìm thấy tài nguyên phù hợp. Vui lòng tải tệp mới lên bên dưới.</div>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'resource-card' + (modalSelectedUrl === item.url ? ' selected' : '');
+                
+                let previewHtml = '';
+                if (item.type === 'image') {
+                    previewHtml = `<img src="${item.url}" alt="${item.name}">`;
+                } else if (item.type === 'video') {
+                    previewHtml = `<i class="ri-video-line" style="font-size: 2.5rem; color: var(--color-muted);"></i>`;
+                } else if (item.type === 'audio') {
+                    previewHtml = `<i class="ri-music-2-line" style="font-size: 2.5rem; color: var(--color-muted);"></i>`;
+                }
+
+                card.onclick = () => {
+                    modalSelectedUrl = item.url;
+                    document.getElementById('modal-btn-select').disabled = false;
+                    
+                    // Highlight selected card
+                    const cards = container.querySelectorAll('.resource-card');
+                    cards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                };
+
+                const sizeKB = (item.size / 1024).toFixed(1) + ' KB';
+
+                card.innerHTML = `
+                    <div class="resource-preview-box">
+                        ${previewHtml}
+                    </div>
+                    <div class="resource-card-info">
+                        <div class="resource-card-name" title="${item.name}">${item.name}</div>
+                        <div class="resource-card-size">${sizeKB}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function searchModalResources(query) {
+            modalSearch = query;
+            renderModalResourcesGrid();
+        }
+
+        // Tải lên tệp tin trực tiếp từ modal
+        async function uploadResourceFromModal(input) {
+            if (!input.files || input.files.length === 0) return;
+
+            showToast('Đang tải tệp tin lên...', 'success');
+            const formData = new FormData();
+            formData.append('file_modal', input.files[0]);
+
+            try {
+                const res = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: formData
+                });
+                if (!res.ok) {
+                    const data = await res.json();
+                    throw new Error(data.error || 'Lỗi khi tải tệp lên');
+                }
+                const data = await res.json();
+                const uploadedFileUrl = data.files[0].url;
+
+                showToast('Tải lên thành công và tự động chọn!', 'success');
+                input.value = '';
+                
+                // Tải lại tài nguyên để cập nhật đồng bộ các grid
+                await fetchResources();
+                
+                // Tự chọn tệp vừa tải lên
+                modalSelectedUrl = uploadedFileUrl;
+                document.getElementById('modal-btn-select').disabled = false;
+                renderModalResourcesGrid();
+            } catch (err) {
+                showToast('Tải lên thất bại: ' + err.message, 'error');
+            }
+        }
+
+        // Xác nhận chọn tệp từ modal và nạp vào form
+        function confirmMediaSelection() {
+            if (!modalSelectedUrl) return;
+
+            if (modalCallback) {
+                modalCallback(modalSelectedUrl);
+            } else if (modalTargetField) {
+                currentConfig[modalTargetField] = modalSelectedUrl;
+                
+                // Cập nhật giá trị hiển thị trực tiếp
+                if (modalTargetField === 'avatar_url') {
+                    document.getElementById('preview-form-avatar').src = modalSelectedUrl;
+                } else if (modalTargetField === 'lockscreen_logo') {
+                    document.getElementById('preview-form-lock-logo').src = modalSelectedUrl;
+                } else if (modalTargetField === 'pc_video') {
+                    document.getElementById('input-pc-video').value = modalSelectedUrl;
+                } else if (modalTargetField === 'mobile_video') {
+                    document.getElementById('input-mb-video').value = modalSelectedUrl;
+                }
+            }
+
+            updateMockup();
+            closeMediaSelector();
+        }
+
+        // Copy liên kết tài nguyên
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Đã sao chép liên kết vào Clipboard!', 'success');
+            }).catch(err => {
+                showToast('Không thể sao chép liên kết.', 'error');
+            });
+        }
+
+        // --- CÁC HÀM CHO CÁC PHÂN HỆ FORM CHỌN TÀI NGUYÊN BIÊN BIỆT ---
+        function openMediaSelectorForPayment(index, imgPreviewId) {
+            openMediaSelector(null, 'image', function(url) {
+                currentConfig.payments[index].bank_icon = url;
+                document.getElementById(imgPreviewId).src = url;
+            });
+        }
+
+        function openMediaSelectorForMusic(index) {
+            openMediaSelector(null, 'audio', function(url) {
+                currentConfig.musics[index].url = url;
+                const input = document.getElementById(`music-url-${index}`);
+                if (input) input.value = url;
+            });
+        }
+
+        function openMediaSelectorForGallery() {
+            openMediaSelector(null, 'image', function(url) {
+                currentConfig.pictures.unshift(url);
+                renderAdminGallery();
+            });
+        }
+    </script>
+</body>
+</html>
